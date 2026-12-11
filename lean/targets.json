@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261211-200635-4D63-MultiorbitalBivariateChromaticPolynomialCompleteness",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Does there exist a finite group $G$ with faithful actions on two finite undirected simple graphs $\\Gamma_1$ and $\\Gamma_2$ such that\n\\[\nF_{\\Gamma_1}(G;x,y)=F_{\\Gamma_2}(G;x,y)\n\\]\nas bivariate polynomials, but the two graph actions are nonisomorphic? An isomorphism of the two actions is a graph isomorphism $\\phi\\colon\\Gamma_1\\to\\Gamma_2$ satisfying $\\phi(g\\cdot v)=g\\cdot\\phi(v)$ for every $g\\in G$ and $v\\in V(\\Gamma_1)$.",
+          "title": "Completeness of the multiorbital bivariate chromatic polynomial",
+          "value": "The question asks whether aggregation over the subgroup lattice retains enough information to recover a finite graph action up to equivariant graph isomorphism."
+        },
+        "zh": {
+          "statement": "是否存在一个有限群 $G$，分别忠实地作用在两个有限无向简单图 $\\Gamma_1$ 和 $\\Gamma_2$ 上，使得\n\\[\nF_{\\Gamma_1}(G;x,y)=F_{\\Gamma_2}(G;x,y)\n\\]\n作为二元多项式相等，而这两个图作用不同构？两个作用同构是指存在图同构 $\\phi\\colon\\Gamma_1\\to\\Gamma_2$，使得对每个 $g\\in G$ 和 $v\\in V(\\Gamma_1)$ 都有 $\\phi(g\\cdot v)=g\\cdot\\phi(v)$。",
+          "title": "多轨道二元着色多项式的完备性",
+          "value": "此问考察在子群格上汇总着色信息后，能否把有限图作用确定到等变图同构。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Melanie Gerling"
+        ],
+        "locator": "Conclusion, page twenty-five, the paragraph beginning “A natural question arising from the present results”.",
+        "path": "README.md",
+        "prior_credit": "Melanie Gerling posed the question. The Trureturing project gave an affirmative answer using faithful actions of the cyclic group of order two on connected graphs. Melanie Gerling 提出此问。Trureturing 项目用二阶循环群在连通图上的忠实作用给出了肯定答案。",
+        "revision": "084174701caa4acde00a4d4c6fc49ebef1a36b3d",
+        "sha256": "778940eccbfa0623973ba24fb6b204aaf1325d377452810d13cb75e9e3948501"
+      },
+      "state": "preparing",
+      "target_digest": "f35bf113da2ec096be59ffd7a3996b8f6fc4adbeb927a7a2abe4215656ea6798"
+    }
+  }
 }
