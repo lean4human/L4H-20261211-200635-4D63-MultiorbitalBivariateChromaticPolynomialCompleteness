@@ -1,0 +1,111 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Does there exist a finite group $G$ with faithful actions on two finite undirected simple graphs $\\Gamma_1$ and $\\Gamma_2$ such that",
+      "id": "finite-domain",
+      "lean_fragment": "∃ (G : Type) (groupStructure : Group G) (groupFintype : Fintype G),\n      letI : Group G := groupStructure\n      letI : Fintype G := groupFintype\n      let multiorbitalAt {n : ℕ} (edges : Finset (Fin n × Fin n))\n          (action : G →* Equiv.Perm (Fin n)) (x y : ℕ) : ℚ :=\n        letI : Fintype (Subgroup G) := Fintype.ofInjective SetLike.coe SetLike.coe_injective\n        ∑ H : Subgroup G, (Nat.card H : ℚ)⁻¹ *\n          ∑ g ∈ Finset.univ.filter (· ∈ H), (fixedCount edges (action g) x y : ℚ)\n      ∃ (n m : ℕ) (edgesA : Finset (Fin n × Fin n)) (edgesB : Finset (Fin m × Fin m))\n        (actionA : G →* Equiv.Perm (Fin n)) (actionB : G →* Equiv.Perm (Fin m)),",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Does there exist a finite group $G$ with faithful actions on two finite undirected simple graphs $\\Gamma_1$ and $\\Gamma_2$ such that",
+      "id": "simple-graph-edges",
+      "lean_fragment": "(∀ e ∈ edgesA, e.1 < e.2) ∧\n        (∀ e ∈ edgesB, e.1 < e.2)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The same group $G$ acts by graph automorphisms on both graphs, with an injective action homomorphism in each case.",
+      "id": "faithful-actions",
+      "lean_fragment": "(∀ g u v, (graph edgesA).Adj (actionA g u) (actionA g v) ↔ (graph edgesA).Adj u v) ∧\n        (∀ g u v, (graph edgesB).Adj (actionB g u) (actionB g v) ↔ (graph edgesB).Adj u v) ∧\n        Function.Injective actionA ∧ Function.Injective actionB",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For any such action on $\\Gamma$ and any $h\\in G$, form $\\Gamma/h$ by identifying vertices in each cycle of $h$. Retain loops and replace parallel edges by a single edge. For integers $0\\le y\\le x$, $P_{\\Gamma/h}(x,y)$ counts colorings from $x$ colors, of which $y$ are designated. Two adjacent vertices may share a color only if it is outside the designated set. A loop therefore excludes every designated color at its vertex.",
+      "id": "quotient-fixed-colorings",
+      "lean_fragment": "let fixedCount {n : ℕ} (edges : Finset (Fin n × Fin n))\n      (permutation : Equiv.Perm (Fin n)) (x y : ℕ) : ℕ :=\n    (Finset.univ.filter fun coloring : Fin n → Fin x =>\n      (∀ e ∈ edges, ¬ (coloring e.1 = coloring e.2 ∧ (coloring e.1).val < y)) ∧\n        ∀ v, coloring (permutation v) = coloring v).card",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The multiorbital bivariate chromatic polynomial is\n\\[\nF_\\Gamma(G;x,y)=\\sum_{H\\le G}\\frac{1}{|H|}\\sum_{h\\in H} P_{\\Gamma/h}(x,y),\n\\]\nwhere the outer sum runs over all subgroups of $G$.",
+      "id": "subgroup-averages",
+      "lean_fragment": "let multiorbitalAt {n : ℕ} (edges : Finset (Fin n × Fin n))\n          (action : G →* Equiv.Perm (Fin n)) (x y : ℕ) : ℚ :=\n        letI : Fintype (Subgroup G) := Fintype.ofInjective SetLike.coe SetLike.coe_injective\n        ∑ H : Subgroup G, (Nat.card H : ℚ)⁻¹ *\n          ∑ g ∈ Finset.univ.filter (· ∈ H), (fixedCount edges (action g) x y : ℚ)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Equality of these subgroup sums at every integer pair $0\\le y\\le x$ is equivalent to polynomial equality. For each fixed $y$ there are infinitely many admissible $x$, and then each coefficient in $x$ agrees at infinitely many $y$.",
+      "id": "polynomial-equality",
+      "lean_fragment": "(∀ x y : ℕ, y ≤ x → multiorbitalAt edgesA actionA x y =\n          multiorbitalAt edgesB actionB x y)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "as bivariate polynomials, but the two graph actions are nonisomorphic? An isomorphism of the two actions is a graph isomorphism $\\phi\\colon\\Gamma_1\\to\\Gamma_2$ satisfying $\\phi(g\\cdot v)=g\\cdot\\phi(v)$ for every $g\\in G$ and $v\\in V(\\Gamma_1)$.",
+      "id": "nonisomorphic-actions",
+      "lean_fragment": "¬ (∃ e : graph edgesA ≃g graph edgesB, ∀ g v, e (actionA g v) = actionB g (e v))",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-084174701caa4acde00a4d4c6fc49ebef1a36b3d",
+  "reading": {
+    "en": {
+      "contribution": "The formal target asks for two faithful actions of one finite group with identical multiorbital polynomials and no equivariant graph isomorphism. It expresses polynomial equality by comparing values at every admissible palette.",
+      "credit": "Melanie Gerling posed the question in the conclusion of the fifth preprint version. The Trureturing project supplied a formal counterexample using faithful actions of the cyclic group of order two on two connected graphs.",
+      "motivation": "Gerling asks whether summing the orbital coloring polynomials over the subgroup lattice retains enough information to identify a finite graph action up to equivariant graph isomorphism.",
+      "statement": "Does there exist a finite group $G$ with faithful actions on two finite undirected simple graphs $\\Gamma_1$ and $\\Gamma_2$ such that\n\\[\nF_{\\Gamma_1}(G;x,y)=F_{\\Gamma_2}(G;x,y)\n\\]\nas bivariate polynomials, but the two graph actions are nonisomorphic? An isomorphism of the two actions is a graph isomorphism $\\phi\\colon\\Gamma_1\\to\\Gamma_2$ satisfying $\\phi(g\\cdot v)=g\\cdot\\phi(v)$ for every $g\\in G$ and $v\\in V(\\Gamma_1)$.",
+      "title": "Completeness of the multiorbital bivariate chromatic polynomial"
+    },
+    "zh": {
+      "contribution": "形式目标要求同一个有限群的两个忠实图作用具有相同的多轨道二元着色多项式，且不存在等变图同构。目标通过比较所有合法调色板参数上的取值来表达多项式相等。",
+      "credit": "Melanie Gerling 在预印本第五版的结论中提出此问。Trureturing 项目给出两个连通图上的二阶循环群忠实作用，形式化证明了反例。",
+      "motivation": "Gerling 考察将子群格上各个子群的轨道着色多项式求和后，所得信息能否将一个有限图作用确定到等变图同构。",
+      "statement": "是否存在一个有限群 $G$，分别忠实地作用在两个有限无向简单图 $\\Gamma_1$ 和 $\\Gamma_2$ 上，使得\n\\[\nF_{\\Gamma_1}(G;x,y)=F_{\\Gamma_2}(G;x,y)\n\\]\n作为二元多项式相等，而这两个图作用不同构？两个作用同构是指存在图同构 $\\phi\\colon\\Gamma_1\\to\\Gamma_2$，使得对每个 $g\\in G$ 和 $v\\in V(\\Gamma_1)$ 都有 $\\phi(g\\cdot v)=g\\cdot\\phi(v)$。",
+      "title": "多轨道二元着色多项式的完备性"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-200635-4D63-MultiorbitalBivariateChromaticPolynomialCompleteness",
+  "review_scope": {
+    "boundary_cases": "The trivial and full subgroups are included. A loop forbids every designated color at its vertex. The admissible domain includes zero designated colors and the diagonal.",
+    "correspondence": {
+      "conclusion": "The proposition asserts existence of one pair with equal invariants and no equivariant graph isomorphism for the common group.",
+      "correspondence": "Ordered edge lists encode simple graphs and permutation homomorphisms encode actions. Fixed colorings are constant on cycles, and equality throughout the admissible palette grid is equivalent to the polynomial identity.",
+      "definitions": "Section Two and the start of Section Three specify palettes and quotients. Definition Three dot Eight and Equation Nine specify the sum of all subgroup averages.",
+      "hypotheses": "Both actions are faithful and preserve adjacency on finite undirected simple graphs. Connectedness and a particular group order are absent from the stated hypotheses.",
+      "reviewer": "site-review-mLtm1drVScXZPaFtuiA4l1OOSMovgXxnFG_1fJWgltM",
+      "scope": "The full original existence question is covered. The adjacent paragraph asks about recovering the orbital polynomial and has its own catalog entry.",
+      "source_statement": "The first mathematical paragraph on page twenty-five asks for two nonisomorphic graph actions of a common group with equal multiorbital bivariate chromatic polynomials."
+    },
+    "dependencies": "The target imports Mathlib. Its correspondence with the paper uses the fixed-coloring bijection for cyclic quotients and polynomial uniqueness on the admissible grid.",
+    "domains": "One finite group acts on two possibly different finite vertex sets. Undirected edges are listed once, and admissible natural-number palette sizes are used to evaluate rational polynomials.",
+    "nonvacuity": "The domains include the two faithful order-two actions in the fixed formal counterexample. Their graph degree multisets differ and their multiorbital polynomials coincide.",
+    "preparer": "site-publication-084174701caa4acde00a4d4c6fc49ebef1a36b3d",
+    "reviewer": "site-review-mLtm1drVScXZPaFtuiA4l1OOSMovgXxnFG_1fJWgltM",
+    "source_sha256": "778940eccbfa0623973ba24fb6b204aaf1325d377452810d13cb75e9e3948501",
+    "target_digest": "f35bf113da2ec096be59ffd7a3996b8f6fc4adbeb927a7a2abe4215656ea6798"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Melanie Gerling"
+    ],
+    "locator": "Conclusion, page twenty-five, the paragraph beginning “A natural question arising from the present results”.",
+    "path": "README.md",
+    "prior_credit": "Melanie Gerling posed the question. The Trureturing project gave an affirmative answer using faithful actions of the cyclic group of order two on connected graphs. Melanie Gerling 提出此问。Trureturing 项目用二阶循环群在连通图上的忠实作用给出了肯定答案。",
+    "revision": "084174701caa4acde00a4d4c6fc49ebef1a36b3d",
+    "sha256": "778940eccbfa0623973ba24fb6b204aaf1325d377452810d13cb75e9e3948501"
+  },
+  "source_digest": "778940eccbfa0623973ba24fb6b204aaf1325d377452810d13cb75e9e3948501",
+  "sources": {
+    "README.md": {
+      "sha256": "778940eccbfa0623973ba24fb6b204aaf1325d377452810d13cb75e9e3948501"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop := by\n  classical\n  let graph {n : ℕ} (edges : Finset (Fin n × Fin n)) : SimpleGraph (Fin n) :=\n    SimpleGraph.fromRel (fun u v => (u, v) ∈ edges)\n  let fixedCount {n : ℕ} (edges : Finset (Fin n × Fin n))\n      (permutation : Equiv.Perm (Fin n)) (x y : ℕ) : ℕ :=\n    (Finset.univ.filter fun coloring : Fin n → Fin x =>\n      (∀ e ∈ edges, ¬ (coloring e.1 = coloring e.2 ∧ (coloring e.1).val < y)) ∧\n        ∀ v, coloring (permutation v) = coloring v).card\n  exact\n    ∃ (G : Type) (groupStructure : Group G) (groupFintype : Fintype G),\n      letI : Group G := groupStructure\n      letI : Fintype G := groupFintype\n      let multiorbitalAt {n : ℕ} (edges : Finset (Fin n × Fin n))\n          (action : G →* Equiv.Perm (Fin n)) (x y : ℕ) : ℚ :=\n        letI : Fintype (Subgroup G) := Fintype.ofInjective SetLike.coe SetLike.coe_injective\n        ∑ H : Subgroup G, (Nat.card H : ℚ)⁻¹ *\n          ∑ g ∈ Finset.univ.filter (· ∈ H), (fixedCount edges (action g) x y : ℚ)\n      ∃ (n m : ℕ) (edgesA : Finset (Fin n × Fin n)) (edgesB : Finset (Fin m × Fin m))\n        (actionA : G →* Equiv.Perm (Fin n)) (actionB : G →* Equiv.Perm (Fin m)),\n        (∀ e ∈ edgesA, e.1 < e.2) ∧\n        (∀ e ∈ edgesB, e.1 < e.2) ∧\n        (∀ g u v, (graph edgesA).Adj (actionA g u) (actionA g v) ↔ (graph edgesA).Adj u v) ∧\n        (∀ g u v, (graph edgesB).Adj (actionB g u) (actionB g v) ↔ (graph edgesB).Adj u v) ∧\n        Function.Injective actionA ∧ Function.Injective actionB ∧\n        (∀ x y : ℕ, y ≤ x → multiorbitalAt edgesA actionA x y =\n          multiorbitalAt edgesB actionB x y) ∧\n        ¬ (∃ e : graph edgesA ≃g graph edgesB, ∀ g v, e (actionA g v) = actionB g (e v))\n",
+    "state": "preparing",
+    "target_digest": "f35bf113da2ec096be59ffd7a3996b8f6fc4adbeb927a7a2abe4215656ea6798"
+  },
+  "target_id": "proposition"
+}
